@@ -1,0 +1,24 @@
+
+{% extends "pai.html" %}
+{% block title %}
+questao 4
+    {% endblock %}
+
+{% block content %}
+    {% for aluno in alunos %}
+        <tr>
+            <td>{{ aluno.nome }}</td>
+            <td>{{ aluno.nota }}</td>
+            <td>
+                {% if aluno.nota >= 9 %}
+                    <p> Excelente</p>
+                {% elif aluno.nota >= 7 %}
+                    <p>Aprovado</p>
+                {% else %}
+                    <p>Reprovado</p>
+                {% endif %}
+            </td>
+        </tr>
+    {% endfor %}
+{% endblock %}
+
